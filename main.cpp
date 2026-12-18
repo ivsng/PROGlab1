@@ -1,9 +1,9 @@
-#include "lib.h"
+#include "version.h"
 
 #include <iostream>
 
-int main (int, char **) {
-    std::cout << "Version: " << version() << std::endl;
-    std::cout << "Hello, world!" << std::endl;
+int main() {
+    std::cout << "Hello, World! Version 1.0."
+              << PROJECT_VERSION_PATCH << std::endl;
     return 0;
 }

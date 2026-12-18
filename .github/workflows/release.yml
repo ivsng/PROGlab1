@@ -46,23 +46,23 @@ jobs:
           asset_name: helloworld-0.0.${{ github.run_number }}-Linux.zip
           asset_content_type: application/zip
 
-  build_macos:
-    name: Build macOS
+  build_windows:
+    name: Build Windows
     needs: create_release
-    runs-on: macos-latest
+    runs-on: windows-latest
     permissions: write-all
     steps:
       - uses: actions/checkout@v3
-      - run: cmake . -DPATCH_VERSION=${{ github.run_number }}
-      - run: cmake --build .
-      - run: ctest --output-on-failure
-      - run: cmake --build . --target package
+      - run: cmake -S . -B build -DPATCH_VERSION=${{ github.run_number }} -A x64
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - run: cmake --build build --config Release --target package
       - name: Upload Release Asset
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ needs.create_release.outputs.upload_url }}
-          asset_path: ./helloworld-0.0.${{ github.run_number }}-Darwin.zip
-          asset_name: helloworld-0.0.${{ github.run_number }}-Darwin.zip
+          asset_path: ./build/helloworld-0.0.${{ github.run_number }}-Windows.zip
+          asset_name: helloworld-0.0.${{ github.run_number }}-Windows.zip
           asset_content_type: application/zip
